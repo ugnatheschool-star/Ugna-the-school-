@@ -79,5 +79,44 @@ section{padding:58px 7%;text-align:center}section h2{font-size:30px;color:var(--
 </section>
 </main>
 <footer><p>© 2027 UGNA THE SCHOOL. All Rights Reserved.</p><p>LEARN • LEAD • INSPIRE | Rooted in Wisdom, Ready for the World</p></footer>
+
+<style>
+#ugna-chat-launch{position:fixed;right:18px;bottom:18px;z-index:20;background:#ffcf42;color:#102c58;border:0;border-radius:999px;padding:15px 19px;font-weight:800;box-shadow:0 5px 20px #0003;cursor:pointer}
+#ugna-chat{display:none;position:fixed;right:14px;bottom:82px;z-index:21;width:min(360px,calc(100vw - 28px));height:440px;background:#fff;border:1px solid #dce4f0;border-radius:18px;box-shadow:0 12px 38px #071b3850;overflow:hidden;flex-direction:column;text-align:left}
+#ugna-chat.open{display:flex}.ugna-chat-head{background:#102c58;color:white;padding:14px;font-weight:bold;display:flex;justify-content:space-between;align-items:center}
+#ugna-chat-head button{background:transparent;border:0;color:white;font-size:22px;cursor:pointer}
+#ugna-chat-log{padding:13px;overflow:auto;flex:1;background:#f6f8fc}.ugna-msg{padding:9px 11px;border-radius:12px;margin:8px 0;max-width:90%;font-size:14px;white-space:pre-wrap}.ugna-bot{background:#e7eef9;color:#17233b}.ugna-user{background:#102c58;color:white;margin-left:auto}
+#ugna-chat-controls{padding:10px;display:flex;gap:6px;border-top:1px solid #e5eaf2}#ugna-chat-controls input{min-width:0;flex:1;padding:10px;border:1px solid #ccd5e3;border-radius:9px}#ugna-chat-controls button{border:0;border-radius:9px;padding:9px 11px;background:#ffcf42;color:#102c58;font-weight:bold;cursor:pointer}
+#ugna-chat-note{font-size:11px;color:#68758a;padding:0 12px 8px}
+</style>
+<button id="ugna-chat-launch" type="button" aria-label="Open UGNA voice assistant">🎙️ UGNA Voice Chat</button>
+<div id="ugna-chat" role="dialog" aria-label="UGNA school voice assistant">
+ <div class="ugna-chat-head"><span>UGNA School Assistant</span><button id="ugna-chat-close" aria-label="Close">×</button></div>
+ <div id="ugna-chat-log" aria-live="polite"><div class="ugna-msg ugna-bot">Namaste! Welcome to UGNA THE SCHOOL. Ask me about admissions, classes, location or contact details. You can also use the microphone.</div></div>
+ <div id="ugna-chat-note">Voice input availability depends on your browser and device. This assistant uses prepared school information.</div>
+ <form id="ugna-chat-controls"><input id="ugna-chat-input" placeholder="Type your question…" aria-label="Your question"><button type="submit">Send</button><button type="button" id="ugna-mic" aria-label="Speak">🎤</button></form>
+</div>
+<script>
+(function(){
+ const panel=document.getElementById('ugna-chat'),log=document.getElementById('ugna-chat-log'),input=document.getElementById('ugna-chat-input');
+ document.getElementById('ugna-chat-launch').onclick=()=>panel.classList.add('open');
+ document.getElementById('ugna-chat-close').onclick=()=>panel.classList.remove('open');
+ function say(text,who){const d=document.createElement('div');d.className='ugna-msg '+(who==='user'?'ugna-user':'ugna-bot');d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight}
+ function answer(q){const s=q.toLowerCase();let a='Thank you for contacting UGNA THE SCHOOL. For detailed assistance, please call 9625392927 or WhatsApp us.';
+ if(/admission|admit|enrol|प्रवेश|नामांकन/.test(s))a='Admission enquiry is for Academic Session 2027–28. Proposed classes are Nursery to Class VIII. Please call 9625392927 or WhatsApp the school for the current admission process and age criteria.';
+ else if(/class|grade|कक्षा/.test(s))a='UGNA THE SCHOOL plans classes from Nursery to Class VIII for Academic Session 2027–28.';
+ else if(/where|location|address|कहाँ|पता/.test(s))a='Proposed school location: Koriyapatti, Phulparas, Madhubani, Bihar.';
+ else if(/phone|contact|call|number|संपर्क|मोबाइल/.test(s))a='You can contact UGNA THE SCHOOL at 9625392927.';
+ else if(/prospectus|brochure|प्रॉस्पेक्टस/.test(s))a='The school prospectus is being prepared for online viewing. Please contact 9625392927 for a copy.';
+ else if(/motto|ज्ञान|meaning/.test(s))a='Our motto is ज्ञानं परमं बलम्। Knowledge is the Supreme Strength.';
+ else if(/hello|hi|namaste|नमस्ते/.test(s))a='Namaste! How can I help you with UGNA THE SCHOOL?';
+ say(a,'bot');if('speechSynthesis'in window){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(a);u.lang=/[\u0900-\u097F]/.test(a)?'hi-IN':'en-IN';window.speechSynthesis.speak(u)}}
+ document.getElementById('ugna-chat-controls').addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;say(q,'user');input.value='';answer(q)});
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition, mic=document.getElementById('ugna-mic');
+ if(SR){mic.onclick=()=>{const rec=new SR();rec.lang='hi-IN';rec.onresult=e=>{input.value=e.results[0][0].transcript;document.getElementById('ugna-chat-controls').requestSubmit()};rec.onerror=()=>say('Microphone could not start. Please allow microphone access or type your question.','bot');rec.start()}}
+ else{mic.disabled=true;mic.title='Speech recognition is not supported in this browser. You can type your question.'}
+})();
+</script>
+
 </body>
 </html>
