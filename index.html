@@ -18,6 +18,54 @@ section{padding:58px 7%;text-align:center}section h2{font-size:30px;color:var(--
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:25px;text-align:left}.card{background:#fff;padding:24px;border-radius:15px;box-shadow:0 5px 22px #142b5010;border:1px solid #e8edf6}.card h3{color:var(--blue);margin-bottom:8px}.motto{background:#eaf0fa;border-left:5px solid var(--gold);padding:18px;border-radius:10px;max-width:760px;margin:24px auto}
 .contact{background:var(--navy);color:#fff}.contact h2{color:var(--gold)}.contact p{margin:8px}.contact a{color:var(--gold)}footer{background:#091b35;color:#fff;text-align:center;padding:22px;font-size:14px}
 @media(max-width:600px){header{justify-content:center;text-align:center}nav{justify-content:center;gap:12px}.hero{padding:55px 16px}section{padding:45px 6%}}
+
+/* UGNA signature visual refresh */
+:root{--navy:#0b2045;--blue:#2459a0;--gold:#f4c84a;--paper:#f7f8fb;--ink:#15233d}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#f7f8fb}
+header{padding:13px 6%;background:rgba(9,29,64,.97);backdrop-filter:blur(12px);border-bottom:1px solid #ffffff20}
+.logo{font-size:30px;letter-spacing:2px}.logo small{font-size:10px;letter-spacing:6px}
+nav a{font-size:13px;letter-spacing:.3px}
+.hero{position:relative;overflow:hidden;text-align:left;padding:68px 7% 0;background:radial-gradient(ellipse at 78% 45%,#285b9a 0%,transparent 38%),linear-gradient(120deg,#081a39 0%,#102e5d 60%,#1b4779 100%)}
+.hero:before{content:"";position:absolute;width:520px;height:520px;border:1px solid #ffffff16;border-radius:50%;right:-150px;top:-210px}
+.hero:after{content:"";position:absolute;width:390px;height:390px;border:1px solid #ffffff12;border-radius:50%;right:-85px;top:-145px}
+.hero-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;min-height:510px;position:relative;z-index:1}
+.hero-copy{padding:20px 0 45px}.hero-kicker{display:inline-block;border:1px solid #ffffff38;border-radius:30px;padding:7px 13px;font-size:10px;letter-spacing:1.5px;color:#f8d66e;margin-bottom:26px}
+.hero .eyebrow{color:#d4dfef;font-size:12px;letter-spacing:5px}
+.hero h1{font-size:clamp(48px,7vw,82px);line-height:.98;letter-spacing:-3px;margin:15px 0;color:#f5ce57}
+.hero h1 em{display:block;font-style:normal;color:#fff;font-size:.38em;letter-spacing:8px;margin-top:13px}
+.hero h2{font-size:clamp(25px,3.5vw,39px);line-height:1.2;font-weight:650;color:#fff}
+.hero h2 span{color:#f4d36c}
+.hero-desc{font-size:16px;color:#d7e1f0;max-width:480px;margin:20px 0!important}
+.hero .tagline{font-size:12px;letter-spacing:3px;color:#f4d36c;margin:18px 0!important}
+.hero .tagline i{font-style:normal;color:#fff;padding:0 5px}
+.hero-actions{margin:18px 0}.hero .btn{padding:13px 21px;border-radius:8px;margin:5px 8px 5px 0}
+.hero .btn.outline{border-color:#ffffff65}.hero-meta{display:flex;gap:20px;flex-wrap:wrap;color:#c5d3e6;font-size:11px;margin-top:20px}
+.hero-art{height:440px;position:relative;display:flex;align-items:center;justify-content:center}
+.sun-orbit{position:absolute;width:360px;height:360px;border:1px solid #f8d66e55;border-radius:50%;box-shadow:0 0 0 25px #ffffff08,0 0 0 50px #ffffff05}
+.sun-disc{position:absolute;width:235px;height:235px;border-radius:50%;top:58px;background:linear-gradient(145deg,#ffe99a,#e9a83e);box-shadow:0 0 70px #f4c84a55}
+.book-art{position:absolute;top:210px;width:350px;height:150px;filter:drop-shadow(0 18px 20px #06152c80)}
+.book-page{position:absolute;top:0;width:50%;height:130px;background:linear-gradient(150deg,#fffdf3,#dce6f1);border:2px solid #d6c28b}
+.left-page{left:0;border-radius:12px 4px 5px 18px;transform:skewY(7deg);transform-origin:right bottom}
+.right-page{right:0;border-radius:4px 12px 18px 5px;transform:skewY(-7deg);transform-origin:left bottom}
+.book-spine{position:absolute;left:50%;top:2px;height:135px;width:5px;background:#bd8a37;border-radius:5px}
+.art-caption{position:absolute;bottom:12px;text-align:center;color:#fff;letter-spacing:1px}
+.art-caption strong{display:block;font-size:23px;color:#f8d66e}.art-caption small{font-size:8px;letter-spacing:2px;color:#d7e1f0}
+.floating-note{position:absolute;background:#fff;color:#18345e;padding:9px 14px;border-radius:8px;font-size:12px;font-weight:750;box-shadow:0 10px 25px #07172b55}
+.note-one{top:110px;right:0}.note-two{bottom:85px;left:0}
+.hero-bottom{position:relative;z-index:1;border-top:1px solid #ffffff25;padding:15px 0;display:flex;justify-content:center;gap:35px;color:#d6e1ef;font-size:9px;letter-spacing:2px}
+section{padding:76px 7%}section h2{font-size:34px;letter-spacing:-.7px}
+section h2:after{content:"";display:block;width:42px;height:3px;background:#e9bd45;margin:12px auto 0;border-radius:3px}
+.card{border-radius:17px;border:1px solid #e8edf5;box-shadow:0 12px 35px #112b5010;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 38px #112b5020}
+.card h3{font-size:18px}
+.motto{border-left:0;border-top:3px solid var(--gold);background:linear-gradient(120deg,#eef3fb,#fff);padding:25px}
+.notice{box-shadow:0 15px 40px #07172b20}
+.contact{background:linear-gradient(125deg,#081a39,#173e70)}
+footer{background:#06142b}
+@media(max-width:760px){
+ .hero{padding:42px 6% 0}.hero-inner{grid-template-columns:1fr;gap:0;min-height:auto}.hero-copy{padding:12px 0 5px}.hero h1{font-size:55px}.hero-art{height:330px;margin-top:-5px}.sun-orbit{width:270px;height:270px}.sun-disc{width:175px;height:175px;top:40px}.book-art{width:280px;top:160px}.book-page{height:105px}.book-spine{height:110px}.art-caption{bottom:0}.note-one{right:2px;top:75px}.note-two{left:0;bottom:55px}.hero-bottom{gap:10px;font-size:7px;letter-spacing:1px;flex-wrap:wrap;text-align:center}.hero-meta{font-size:10px}
+}
+
 </style>
 </head>
 <body>
@@ -27,12 +75,27 @@ section{padding:58px 7%;text-align:center}section h2{font-size:30px;color:var(--
 </header>
 <main>
 <div class="hero" id="home">
-<p class="eyebrow">WELCOME TO</p><h1>UGNA THE SCHOOL</h1>
-<h2>Rooted in Wisdom, Ready for the World</h2>
-<p class="tagline">LEARN • LEAD • INSPIRE</p>
-<div class="notice"><h2>ADMISSION ENQUIRY 2027–28</h2><p>Proposed classes: Nursery to Class VIII</p></div>
-<a class="btn" href="https://wa.me/919625392927?text=Hello%20UGNA%20THE%20SCHOOL%2C%20I%20would%20like%20to%20enquire%20about%20admission%20for%202027-28.">Admission Enquiry</a>
+<div class="hero-inner">
+<div class="hero-copy">
+<span class="hero-kicker">✦ LEARNING WITH ROOTS • GROWING WITH WINGS</span>
+<p class="eyebrow">WELCOME TO</p><h1>UGNA <em>THE SCHOOL</em></h1>
+<h2>Rooted in Wisdom,<br><span>Ready for the World.</span></h2>
+<p class="hero-desc">A place where curiosity takes flight, confidence grows and every child is encouraged to shine.</p>
+<p class="tagline">LEARN <i>•</i> LEAD <i>•</i> INSPIRE</p>
+<div class="hero-actions">
+<a class="btn" href="https://wa.me/919625392927?text=Hello%20UGNA%20THE%20SCHOOL%2C%20I%20would%20like%20to%20enquire%20about%20admission%20for%202027-28.">Explore Admissions ↗</a>
 <a class="btn outline" href="#about">Discover UGNA</a>
+</div>
+<div class="hero-meta"><span>✦ Academic Session 2027–28</span><span>✦ Nursery to Class VIII*</span></div>
+</div>
+<div class="hero-art" aria-label="Illustration of a sunrise over an open book">
+<div class="sun-orbit"></div><div class="sun-disc"></div>
+<div class="book-art"><div class="book-page left-page"></div><div class="book-page right-page"></div><div class="book-spine"></div></div>
+<div class="art-caption"><strong>ज्ञानं परमं बलम्।</strong><small>KNOWLEDGE IS THE SUPREME STRENGTH</small></div>
+<div class="floating-note note-one">✦ Think boldly</div><div class="floating-note note-two">✧ Grow kindly</div>
+</div>
+</div>
+<div class="hero-bottom"><span>INSPIRED BY MITHILA'S WISDOM & VALUES</span><span>✦</span><span>LEARNING FOR TOMORROW</span></div>
 </div>
 <section id="about" class="white">
 <h2>About UGNA THE SCHOOL</h2>
