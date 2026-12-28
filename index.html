@@ -23,7 +23,7 @@ section{padding:58px 7%;text-align:center}section h2{font-size:30px;color:var(--
 <body>
 <header>
 <div class="logo">UGNA <small>THE SCHOOL</small></div>
-<nav aria-label="Main navigation"><a href="#home">Home</a><a href="#about">About</a><a href="#classes">Classes</a><a href="#admission">Admissions</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Main navigation"><a href="#home">Home</a><a href="#about">About</a><a href="#classes">Classes</a><a href="#ai-guru">AI Guru</a><a href="#admission">Admissions</a><a href="#contact">Contact</a></nav>
 </header>
 <main>
 <div class="hero" id="home">
@@ -59,7 +59,32 @@ section{padding:58px 7%;text-align:center}section h2{font-size:30px;color:var(--
 <div class="card"><h3>Culture &amp; Humanity</h3><p>Respecting Indian culture, diversity and every community.</p></div>
 </div>
 </section>
-<section id="admission">
+
+<section id="ai-guru" class="white">
+<h2>UGNA AI GURU</h2>
+<p class="intro"><strong>Your Personal Digital Teacher</strong><br>Class 1–8 • Ask in Hindi or English • Learn step by step</p>
+<div class="card" style="max-width:760px;margin:22px auto;text-align:left">
+<label for="guru-class"><strong>Choose your class</strong></label>
+<select id="guru-class" style="display:block;width:100%;padding:12px;margin:8px 0 16px;border:1px solid #ccd5e3;border-radius:9px">
+<option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option>
+</select>
+<label for="guru-subject"><strong>Choose subject</strong></label>
+<select id="guru-subject" style="display:block;width:100%;padding:12px;margin:8px 0 16px;border:1px solid #ccd5e3;border-radius:9px">
+<option>Mathematics</option><option>English</option><option>Hindi</option><option>Science</option><option>Social Science</option><option>EVS</option>
+</select>
+<label for="guru-question"><strong>Type your question</strong></label>
+<textarea id="guru-question" rows="4" placeholder="अपना सवाल यहाँ लिखें..." style="display:block;width:100%;padding:12px;margin:8px 0;border:1px solid #ccd5e3;border-radius:9px"></textarea>
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0">
+<label class="btn" style="margin:0">📷 Upload question photo <input id="guru-photo" type="file" accept="image/*" capture="environment" style="display:none"></label>
+<button class="btn" type="button" id="guru-mic" style="margin:0">🎤 Speak</button>
+</div>
+<p id="guru-photo-name" style="font-size:13px;color:#52627a"></p>
+<button class="btn" type="button" id="guru-ask" style="margin-left:0">Ask UGNA AI Guru</button>
+<p id="guru-status" role="status" style="margin-top:12px;color:#102c58;font-weight:bold">AI Guru is being prepared. Secure AI connection will be activated soon.</p>
+</div>
+<p class="intro" style="font-size:13px">For students: use this learning assistant with a parent or teacher. Do not enter personal details.</p>
+</section>
+\n<section id="admission">
 <h2>Admission Information</h2>
 <p class="intro"><strong>Academic Session:</strong> 2027–28<br><strong>Proposed Admission Classes:</strong> Nursery to Class VIII</p>
 <div class="cards">
@@ -121,5 +146,23 @@ section{padding:58px 7%;text-align:center}section h2{font-size:30px;color:var(--
 })();
 </script>
 
-</body>
+
+<script>
+(function(){
+ const photo=document.getElementById('guru-photo'), status=document.getElementById('guru-status');
+ if(!photo)return;
+ photo.addEventListener('change',()=>{document.getElementById('guru-photo-name').textContent=photo.files[0]?'Selected: '+photo.files[0].name:'';});
+ document.getElementById('guru-ask').addEventListener('click',()=>{
+ const q=document.getElementById('guru-question').value.trim();
+ if(!q && !photo.files.length){status.textContent='Please type a question or upload a question photo.';return;}
+ status.textContent='Your question is ready. Secure AI connection is not active yet; the school needs to complete the private AI backend setup before answers can be generated.';
+ });
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ document.getElementById('guru-mic').addEventListener('click',()=>{
+ if(!SR){status.textContent='Voice typing is not supported in this browser. Please type your question.';return;}
+ const rec=new SR();rec.lang='hi-IN';rec.onresult=e=>{document.getElementById('guru-question').value=e.results[0][0].transcript;};rec.onerror=()=>{status.textContent='Microphone access unavailable. Please allow microphone or type your question.';};rec.start();
+ });
+})();
+</script>
+\n</body>
 </html>
