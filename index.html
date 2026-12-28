@@ -218,6 +218,24 @@ footer{background:#06142b}
 <a class="btn" href="https://wa.me/919625392927?text=Please%20share%20the%20admission%20details%20for%20UGNA%20THE%20SCHOOL%202027-28.">Ask About Admission</a>
 <p style="font-size:13px;max-width:780px;margin:18px auto">Admissions and school operations are subject to applicable age criteria, actual implementation and government recognition and regulatory requirements.</p>
 </section>
+<section class="white" id="learning-support">
+<h2>Learning, Progress & Parent Support</h2>
+<p class="intro">A planned support system to help students learn consistently and keep parents informed.</p>
+<div class="cards">
+<div class="card"><h3>Weekly Tests</h3><p>Short, class-appropriate weekly assessments to revise lessons, identify learning gaps and build confidence. Test schedule will be shared by the school.</p></div>
+<div class="card"><h3>Monthly Progress Report</h3><p>Planned monthly progress updates covering classroom learning, assessment performance and areas for improvement. Reports will be shared with parents by the school.</p></div>
+<div class="card"><h3>Parent Corner</h3><p>Parents can contact the school for academic updates, homework guidance, attendance queries, notices and parent-teacher meeting information. This is a contact facility, not a live student portal.</p><a class="btn" href="https://wa.me/919625392927?text=Namaste%2C%20I%20am%20a%20UGNA%20THE%20SCHOOL%20parent.%20Please%20share%20the%20parent%20updates.">Contact for Parent Updates</a></div>
+<div class="card"><h3>Online Admission Enquiry</h3><p>Send an admission enquiry for Academic Session 2027–28 directly through WhatsApp.</p>
+<form id="ugna-enquiry-form" style="display:grid;gap:10px;margin-top:12px;text-align:left">
+<label for="ugna-enq-name">Parent / Guardian Name</label><input id="ugna-enq-name" name="name" required maxlength="80" placeholder="Enter your name" style="padding:12px;border:1px solid #ccd5e3;border-radius:8px">
+<label for="ugna-enq-phone">Contact Number</label><input id="ugna-enq-phone" name="phone" required type="tel" maxlength="20" placeholder="Enter your phone number" style="padding:12px;border:1px solid #ccd5e3;border-radius:8px">
+<label for="ugna-enq-class">Class Interested In</label><select id="ugna-enq-class" name="class" required style="padding:12px;border:1px solid #ccd5e3;border-radius:8px"><option value="">Select class</option><option>Nursery</option><option>LKG</option><option>UKG</option><option>Class I</option><option>Class II</option><option>Class III</option><option>Class IV</option><option>Class V</option><option>Class VI</option><option>Class VII</option><option>Class VIII</option></select>
+<button class="btn" type="submit">Send Admission Enquiry on WhatsApp</button>
+</form>
+<p style="font-size:12px;margin-top:8px">Your details will be placed in a WhatsApp message to the school; the form does not store them on this website.</p>
+</div>
+</div>
+</section>
 <section class="contact" id="contact">
 <h2>Contact Us</h2><h3>UGNA THE SCHOOL</h3>
 <p>Phone: <a href="tel:+919625392927">9625392927</a></p>
@@ -293,5 +311,20 @@ footer{background:#06142b}
  });
 })();
 </script>
-\n</body>
+\n<script>
+(function(){
+ const form=document.getElementById('ugna-enquiry-form');
+ if(!form)return;
+ form.addEventListener('submit',function(e){
+  e.preventDefault();
+  const name=document.getElementById('ugna-enq-name').value.trim();
+  const phone=document.getElementById('ugna-enq-phone').value.trim();
+  const cls=document.getElementById('ugna-enq-class').value;
+  if(!name||!phone||!cls)return;
+  const msg='UGNA THE SCHOOL Admission Enquiry 2027–28%0AParent/Guardian: '+encodeURIComponent(name)+'%0AContact: '+encodeURIComponent(phone)+'%0AClass: '+encodeURIComponent(cls);
+  window.open('https://wa.me/919625392927?text='+msg,'_blank','noopener');
+ });
+})();
+</script>
+</body>
 </html>
