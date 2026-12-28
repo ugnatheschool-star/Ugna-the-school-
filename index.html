@@ -102,14 +102,17 @@ section{padding:58px 7%;text-align:center}section h2{font-size:30px;color:var(--
  document.getElementById('ugna-chat-launch').onclick=()=>panel.classList.add('open');
  document.getElementById('ugna-chat-close').onclick=()=>panel.classList.remove('open');
  function say(text,who){const d=document.createElement('div');d.className='ugna-msg '+(who==='user'?'ugna-user':'ugna-bot');d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight}
- function answer(q){const s=q.toLowerCase();let a='Thank you for contacting UGNA THE SCHOOL. For detailed assistance, please call 9625392927 or WhatsApp us.';
- if(/admission|admit|enrol|प्रवेश|नामांकन/.test(s))a='Admission enquiry is for Academic Session 2027–28. Proposed classes are Nursery to Class VIII. Please call 9625392927 or WhatsApp the school for the current admission process and age criteria.';
- else if(/class|grade|कक्षा/.test(s))a='UGNA THE SCHOOL plans classes from Nursery to Class VIII for Academic Session 2027–28.';
- else if(/where|location|address|कहाँ|पता/.test(s))a='Proposed school location: Koriyapatti, Phulparas, Madhubani, Bihar.';
- else if(/phone|contact|call|number|संपर्क|मोबाइल/.test(s))a='You can contact UGNA THE SCHOOL at 9625392927.';
- else if(/prospectus|brochure|प्रॉस्पेक्टस/.test(s))a='The school prospectus is being prepared for online viewing. Please contact 9625392927 for a copy.';
- else if(/motto|ज्ञान|meaning/.test(s))a='Our motto is ज्ञानं परमं बलम्। Knowledge is the Supreme Strength.';
- else if(/hello|hi|namaste|नमस्ते/.test(s))a='Namaste! How can I help you with UGNA THE SCHOOL?';
+ function answer(q){const s=q.toLowerCase();let a='I can help with UGNA THE SCHOOL admissions, classes, documents, location and school information. Please ask one of these questions.';
+ if(/admission|admit|enrol|प्रवेश|नामांकन/.test(s))a='UGNA THE SCHOOL is planning admissions for Academic Session 2027–28 for Nursery to Class VIII. To enquire, contact the school and ask for the admission form and current age criteria. Admission is subject to applicable requirements.';
+ else if(/document|paper|certificate|कागज|दस्तावेज/.test(s))a='Documents generally required: child’s birth certificate, passport-size photographs, parent or guardian identification, and previous school records wherever applicable.';
+ else if(/process|how to apply|apply|फॉर्म|आवेदन|कैसे/.test(s))a='Admission enquiry steps: contact the school, visit the school administration, collect the admission enquiry form, submit the required documents, and complete the admission formalities. Please confirm the current process and age criteria with the school.';
+ else if(/fee| फीस|शुल्क|फीस/.test(s))a='The fee details have not been published on this website yet. Please ask the school administration directly for the current fee structure.';
+ else if(/class|grade|कक्षा|नर्सरी/.test(s))a='The proposed classes for Academic Session 2027–28 are Nursery, LKG, UKG and Classes I to VIII.';
+ else if(/where|location|address|कहाँ|पता|लोकेशन/.test(s))a='The proposed school location listed in the prospectus is Koriyapatti, Phulparas, Madhubani, Bihar.';
+ else if(/phone|contact|call|number|संपर्क|मोबाइल|नंबर/.test(s))a='The school contact number is 9625392927. You can call or WhatsApp for an admission enquiry.';
+ else if(/prospectus|brochure|प्रॉस्पेक्टस/.test(s))a='The UGNA THE SCHOOL prospectus is for Academic Session 2027–28. It describes the school vision, mission, proposed classes and admission information.';
+ else if(/motto|ज्ञान|meaning/.test(s))a='Our motto is ज्ञानं परमं बलम्। It means: Knowledge is the Supreme Strength.';
+ else if(/hello|hi|namaste|नमस्ते|नमस्कार/.test(s))a='Namaste! Welcome to UGNA THE SCHOOL. How can I help you? You can ask about admission, classes, documents, fees or location.';
  say(a,'bot');if('speechSynthesis'in window){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(a);u.lang=/[\u0900-\u097F]/.test(a)?'hi-IN':'en-IN';window.speechSynthesis.speak(u)}}
  document.getElementById('ugna-chat-controls').addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;say(q,'user');input.value='';answer(q)});
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition, mic=document.getElementById('ugna-mic');
