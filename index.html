@@ -113,7 +113,7 @@ section{padding:58px 7%;text-align:center}section h2{font-size:30px;color:var(--
  else if(/prospectus|brochure|प्रॉस्पेक्टस/.test(s))a='The UGNA THE SCHOOL prospectus is for Academic Session 2027–28. It describes the school vision, mission, proposed classes and admission information.';
  else if(/motto|ज्ञान|meaning/.test(s))a='Our motto is ज्ञानं परमं बलम्। It means: Knowledge is the Supreme Strength.';
  else if(/hello|hi|namaste|नमस्ते|नमस्कार/.test(s))a='Namaste! Welcome to UGNA THE SCHOOL. How can I help you? You can ask about admission, classes, documents, fees or location.';
- say(a,'bot');if('speechSynthesis'in window){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(a);u.lang=/[\u0900-\u097F]/.test(a)?'hi-IN':'en-IN';window.speechSynthesis.speak(u)}}
+ say(a,'bot');if('speechSynthesis'in window){window.speechSynthesis.cancel();const spoken=a.replace(/UGNA/gi,'उगना');const u=new SpeechSynthesisUtterance(spoken);u.lang=/[\u0900-\u097F]/.test(spoken)?'hi-IN':'en-IN';window.speechSynthesis.speak(u)}}
  document.getElementById('ugna-chat-controls').addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;say(q,'user');input.value='';answer(q)});
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition, mic=document.getElementById('ugna-mic');
  if(SR){mic.onclick=()=>{const rec=new SR();rec.lang='hi-IN';rec.onresult=e=>{input.value=e.results[0][0].transcript;document.getElementById('ugna-chat-controls').requestSubmit()};rec.onerror=()=>say('Microphone could not start. Please allow microphone access or type your question.','bot');rec.start()}}
