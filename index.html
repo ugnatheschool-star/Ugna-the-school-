@@ -66,12 +66,37 @@ footer{background:#06142b}
  .hero{padding:42px 6% 0}.hero-inner{grid-template-columns:1fr;gap:0;min-height:auto}.hero-copy{padding:12px 0 5px}.hero h1{font-size:55px}.hero-art{height:330px;margin-top:-5px}.sun-orbit{width:270px;height:270px}.sun-disc{width:175px;height:175px;top:40px}.book-art{width:280px;top:160px}.book-page{height:105px}.book-spine{height:110px}.art-caption{bottom:0}.note-one{right:2px;top:75px}.note-two{left:0;bottom:55px}.hero-bottom{gap:10px;font-size:7px;letter-spacing:1px;flex-wrap:wrap;text-align:center}.hero-meta{font-size:10px}
 }
 
+
+/* New UGNA learning experience */
+.logo{display:flex;align-items:center;gap:8px}.logo small{margin-left:-2px}
+.brand-mark{display:inline-flex;width:37px;height:37px;align-items:center;justify-content:center;border:1.5px solid var(--gold);border-radius:50%;font-size:27px;color:var(--gold);line-height:1}
+.feature-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;padding:22px 7%;background:#fff}
+.feature-pill{background:#f5f7fb;border:1px solid #e6ebf3;border-radius:13px;padding:15px;display:grid;grid-template-columns:38px 1fr;align-items:center;text-align:left;column-gap:8px}
+.feature-pill>span{grid-row:span 2;font-size:26px;color:#c69b2f;text-align:center}.feature-pill strong{color:#102c58;font-size:14px}.feature-pill small{font-size:11px;color:#63718a}
+.section-kicker{font-size:10px;letter-spacing:3px;color:#b48b2c;font-weight:800;margin-bottom:8px}
+.gallery-section h2,.heritage-section h2{margin-bottom:14px}
+.gallery-grid{display:grid;grid-template-columns:1.35fr .8fr;gap:20px;max-width:1050px;margin:30px auto 0;text-align:left}
+.gallery-photo{position:relative;min-height:290px;border-radius:18px;overflow:hidden;background:#dce5ef}
+.gallery-photo img{width:100%;height:100%;min-height:290px;object-fit:cover;display:block}
+.gallery-photo span{position:absolute;bottom:16px;left:16px;background:#0b2045e8;color:#f4d36c;padding:8px 13px;border-radius:20px;font-size:10px;letter-spacing:2px}
+.gallery-note{background:#0b2045;color:#fff;border-radius:18px;padding:34px;display:flex;flex-direction:column;justify-content:center}
+.gallery-note .big-star{font-size:34px;color:#f4d36c}.gallery-note h3{font-size:26px;line-height:1.2;margin:10px 0}.gallery-note p{color:#d4dfed}.gallery-note a{color:#f4d36c;font-weight:bold;margin-top:20px;text-decoration:none}
+.heritage-section{background:linear-gradient(120deg,#0a1e42,#153e6c);color:white;position:relative;overflow:hidden}
+.heritage-section:before,.heritage-section:after{content:"✺  ❖  ✺  ❖  ✺";position:absolute;color:#eac65a30;font-size:50px;letter-spacing:16px;white-space:nowrap}
+.heritage-section:before{top:15px;left:-20px}.heritage-section:after{bottom:12px;right:-30px}
+.heritage-inner{max-width:800px;margin:auto;position:relative;z-index:1;text-align:center}
+.heritage-section h2{color:#f4d36c}.heritage-section h2:after{background:#f4d36c}
+.heritage-inner>p{max-width:680px;margin:0 auto;color:#e0e8f3}
+.heritage-tags{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:23px}
+.heritage-tags span{border:1px solid #f4d36c70;color:#f9dfa0;border-radius:30px;padding:8px 14px;font-size:12px}
+@media(max-width:700px){.feature-strip{grid-template-columns:repeat(2,1fr);padding:16px 5%;gap:9px}.feature-pill{padding:11px 8px}.gallery-grid{grid-template-columns:1fr}.gallery-photo,.gallery-photo img{min-height:220px}.gallery-note{padding:25px}.logo{font-size:25px}}
+
 </style>
 </head>
 <body>
 <header>
-<div class="logo">UGNA <small>THE SCHOOL</small></div>
-<nav aria-label="Main navigation"><a href="#home">Home</a><a href="#about">About</a><a href="#classes">Classes</a><a href="#ai-guru">AI Guru</a><a href="#admission">Admissions</a><a href="#contact">Contact</a></nav>
+<div class="logo"><span class="brand-mark">☼</span> UGNA <small>THE SCHOOL</small></div>
+<nav aria-label="Main navigation"><a href="#home">Home</a><a href="#about">About</a><a href="#classes">Classes</a><a href="#ai-guru">AI Guru</a><a href="#heritage">Mithila</a><a href="#gallery">Gallery</a><a href="#admission">Admissions</a><a href="#contact">Contact</a></nav>
 </header>
 <main>
 <div class="hero" id="home">
@@ -147,6 +172,27 @@ footer{background:#06142b}
 </div>
 <p class="intro" style="font-size:13px">For students: use this learning assistant with a parent or teacher. Do not enter personal details.</p>
 </section>
+\n
+<section class="feature-strip">
+<div class="feature-pill"><span>✦</span><strong>Holistic Learning</strong><small>Knowledge • Skills • Values</small></div>
+<div class="feature-pill"><span>✧</span><strong>UGNA AI GURU</strong><small>Learn with confidence</small></div>
+<div class="feature-pill"><span>❖</span><strong>Mithila Heritage</strong><small>Rooted in our culture</small></div>
+<div class="feature-pill"><span>★</span><strong>Happy Childhood</strong><small>Explore • Create • Grow</small></div>
+</section>
+<section id="gallery" class="white gallery-section">
+<div class="section-kicker">LITTLE MINDS • BIG DREAMS</div>
+<h2>A joyful place to learn and grow</h2>
+<p class="intro">At UGNA, we believe every child deserves encouragement, curiosity and the confidence to discover their strengths.</p>
+<div class="gallery-grid">
+<div class="gallery-photo"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1100&q=82" alt="Bright classroom with students learning together" loading="lazy"><span>LEARNING TOGETHER</span></div>
+<div class="gallery-note"><span class="big-star">✦</span><h3>Every child has a spark.</h3><p>We nurture curiosity, kindness and a lifelong love of learning.</p><a href="#classes">Explore our programmes →</a></div>
+</div>
+</section>
+<section id="heritage" class="heritage-section">
+<div class="heritage-inner"><div class="section-kicker">OUR ROOTS, OUR PRIDE</div><h2>Mithila Heritage Corner</h2>
+<p>Inspired by Mithila’s wisdom, art, literature and values, we encourage children to respect their roots while embracing the future.</p>
+<div class="heritage-tags"><span>✦ Mithila Art</span><span>✦ Literature</span><span>✦ Folk Wisdom</span><span>✦ Culture & Values</span></div>
+</div></section>
 \n<section id="admission">
 <h2>Admission Information</h2>
 <p class="intro"><strong>Academic Session:</strong> 2027–28<br><strong>Proposed Admission Classes:</strong> Nursery to Class VIII</p>
